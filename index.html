@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/nhat.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Xuân Nhật · AI Engineer Portfolio</title>
+  <meta name="description" content="Nguyễn Xuân Nhật's AI engineering portfolio. Explore projects in computer vision, Vietnamese OCR and natural language processing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Background pattern layer -->
+  <div class="bg-pattern"></div>
+
+  <div id="app">
+    <!-- Side Elements for Desktop -->
+    <div class="left-sidebar">
+      <ul>
+        <li><a href="https://github.com/nhatshine" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/xuannhat2k4/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+        <li><a href="https://www.facebook.com/PogDad" aria-label="Facebook"><i class="fab fa-facebook"></i></a></li>
+      </ul>
+    </div>
+    <div class="right-sidebar">
+      <a href="mailto:xuannhat2k4@gmail.com" class="email-link">xuannhat2k4@gmail.com</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="floating-nav">
+      <div class="nav-brand">
+        <a href="/#hero" aria-label="Home"><i class="fas fa-home"></i></a>
+      </div>
+      <ul class="nav-links">
+        <div class="nav-indicator"></div>
+        <li><a href="/#skills" data-tab="skills"><i class="fas fa-brain"></i> <span
+              data-i18n="nav.skills">Skills</span></a></li>
+        <li><a href="/#projects" data-tab="projects"><i class="fas fa-rocket"></i> <span
+              data-i18n="nav.projects">Projects</span></a></li>
+        <li><a href="/#activity" data-tab="activity"><i class="fas fa-bolt"></i> <span
+              data-i18n="nav.activity">Activity</span></a></li>
+        <li><a href="/#about" data-tab="about"><i class="fas fa-user-astronaut"></i> <span
+              data-i18n="nav.about">About</span></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="btn btn-outline" aria-label="Toggle Language"
+          style="font-size: 0.8rem; font-weight: bold;">EN</button>
+        <button class="btn btn-outline" aria-label="Toggle Dark Mode"><i class="fas fa-sun"></i></button>
+        <a href="/#contact" class="btn btn-primary"><span data-i18n="nav.contact">Contact Me</span> <i
+            class="fas fa-arrow-right"></i></a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="section hero">
+      <canvas id="particles-canvas"></canvas>
+      <!-- Glowing Orbs -->
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+
+      <div class="hero-content">
+        <div class="hero-text-content">
+          <h1 class="hero-title animate-on-show">
+            <span data-i18n="hero.greeting">Hi! I'm</span>
+            <span class="highlight typing-text">an AI Engineer</span><span class="cursor">|</span>
+          </h1>
+          <p class="hero-subtitle animate-on-show delay-1" data-i18n="hero.subtitle">
+            I'm passionate about Artificial Intelligence and building intelligent solutions that create real-world
+            impact. I enjoy developing AI-powered applications, exploring emerging technologies, and continuously
+            expanding my skills through hands-on projects.
+          </p>
+
+          <div class="hero-actions animate-on-show delay-2">
+            <a href="/#projects" class="btn btn-primary cta-btn" data-tab="projects">
+              <span data-i18n="hero.explore">Explore Projects</span> <i class="fas fa-rocket"></i>
+            </a>
+            <a href="/CV_XuanNhat.pdf" download="CV_XuanNhat.pdf" class="btn btn-outline cta-btn">
+              <span data-i18n="hero.cv">Download CV</span> <i class="fas fa-download"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual-content animate-on-show delay-3">
+          <!-- Floating Avatar -->
+          <div class="avatar-container">
+            <div class="avatar-wrapper">
+              <img src="/avatar.jpg" alt="Xuan Nhat" class="avatar" />
+              <!-- Example floating tech tags -->
+              <div class="tech-card tech-1"><i class="fab fa-python" style="color: #3b82f6;"></i> Python</div>
+              <div class="tech-card tech-2"><i class="fas fa-robot" style="color: #10b981;"></i> LLMs</div>
+              <div class="tech-card tech-3"><i class="fas fa-fire" style="color: #ef4444;"></i> PyTorch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Container -->
+    <main class="tab-container container" id="main-content" style="display: none;">
+      <!-- About Section -->
+      <section id="about" class="card tab-content active">
+        <div class="card-header">
+          <h2><i class="fas fa-user-astronaut"></i> <span data-i18n="about.title">About Me</span></h2>
+        </div>
+        <p data-i18n="about.desc">Passionate AI Engineer dedicated to pushing the boundaries of machine learning.
+          Specialized in deploying scalable LLM applications and building robust MLOps pipelines.</p>
+
+        <div class="about-grid">
+          <!-- Personal Info -->
+          <div class="about-info-card">
+            <h3 data-i18n="about.info.title"><i class="fas fa-id-card"></i> Personal Information</h3>
+            <ul class="info-list">
+              <li><strong data-i18n="about.info.name">Full Name:</strong> <span>Nguyễn Xuân Nhật</span></li>
+              <li><strong data-i18n="about.info.age">Age:</strong> <span>22</span></li>
+              <li><strong data-i18n="about.info.address">Address:</strong> <span
+                  data-i18n="about.info.address_val">Hanoi, Vietnam</span></li>
+              <li><strong data-i18n="about.info.lang">Languages:</strong> <span
+                  data-i18n="about.info.lang_val">Vietnamese, English</span></li>
+            </ul>
+          </div>
+
+          <!-- Education -->
+          <div class="about-info-card">
+            <h3 data-i18n="about.edu.title"><i class="fas fa-graduation-cap"></i> Education</h3>
+            <ul class="info-list">
+              <li><strong data-i18n="about.edu.uni">University:</strong> <span data-i18n="about.edu.uni_val">University
+                  of Transport and Communications</span></li>
+              <li><strong data-i18n="about.edu.major">Major:</strong> <span data-i18n="about.edu.major_val">AI and
+                  Robotics Engineering</span></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="about-info-card">
+            <h3 data-i18n="about.contact.title"><i class="fas fa-address-book"></i> Contact</h3>
+            <ul class="info-list">
+              <li><i class="fas fa-envelope"></i> <a href="mailto:xuannhat2k4@gmail.com">xuannhat2k4@gmail.com</a></li>
+              <li><i class="fas fa-phone"></i> <a href="tel:0383581562">0383581562</a></li>
+              <li><i class="fab fa-github"></i> <a href="https://github.com/nhatshine"
+                  target="_blank">github.com/nhatshine</a></li>
+              <li><a href="https://www.linkedin.com/in/xuannhat2k4/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> linkedin.com/in/xuannhat2k4</a></li>
+            </ul>
+          </div>
+
+
+          <!-- Personality & Interests -->
+          <div class="about-info-card">
+            <h3 data-i18n="about.hobby.title"><i class="fas fa-heart"></i> Personality & Interests</h3>
+            <ul class="info-list">
+              <li><strong data-i18n="about.hobby.trait">Personality:</strong> <span data-i18n="about.hobby.trait_val">Sociable, Friendly, Humorous</span></li>
+              <li><strong data-i18n="about.hobby.interest">Hobbies:</strong> <span data-i18n="about.hobby.interest_val">Playing Sports, Exploring Technology</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="card tab-content">
+        <div class="card-header">
+          <h2><i class="fas fa-brain"></i> <span data-i18n="skills.title">My Skills</span></h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h4 data-i18n="skills.technical">Technical Skills</h4>
+            <div class="tags">
+              <span class="tag tech"><i class="fab fa-python"></i> Python</span>
+              <span class="tag tech"><i class="fas fa-database"></i> SQL</span>
+              <span class="tag tech"><i class="fas fa-fire"></i> PyTorch</span>
+              <span class="tag tech"><i class="fas fa-bolt"></i> FastAPI</span>
+              <span class="tag tech"><i class="fas fa-robot"></i> LLMs</span>
+              <span class="tag tech"><i class="fas fa-book-open"></i> RAG</span>
+              <span class="tag tech"><i class="fas fa-brain"></i> AI Agents</span>
+              <span class="tag tech"><i class="fas fa-diagram-project"></i> LangGraph</span>
+              <span class="tag tech"><i class="fas fa-plug"></i> MCP</span>
+              <span class="tag tech"><i class="fas fa-clipboard-check"></i> LLM Evaluation</span>
+              <span class="tag tech"><i class="fas fa-layer-group"></i> Vector Database</span>
+              <span class="tag tech"><i class="fab fa-docker"></i> Docker</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h4 data-i18n="skills.soft">Soft Skills</h4>
+            <div class="tags">
+              <span class="tag soft"><i class="fas fa-puzzle-piece"></i> <span data-i18n="soft.problem">Problem
+                  Solving</span></span>
+              <span class="tag soft"><i class="fas fa-users"></i> <span data-i18n="soft.teamwork">Teamwork</span></span>
+              <span class="tag soft"><i class="fas fa-comments"></i> <span
+                  data-i18n="soft.communication">Communication</span></span>
+              <span class="tag soft"><i class="fas fa-hourglass-half"></i> <span data-i18n="soft.time">Time
+                  Management</span></span>
+              <span class="tag soft"><i class="fas fa-sync-alt"></i> <span
+                  data-i18n="soft.adapt">Adaptability</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="card tab-content">
+        <div class="card-header">
+          <h2><i class="fas fa-rocket"></i> <span data-i18n="projects.title">Personal Projects</span></h2>
+        </div>
+        <div class="work-list">
+          <a class="work-item" href="/projects/ai-egate">
+            <div class="work-icon bg-red"><i class="fas fa-door-open"></i></div>
+            <div class="work-details">
+              <h4>AI-Egate</h4>
+              <p data-i18n="projects.egate.category">Biometric passenger verification</p>
+            </div>
+          </a>
+          <a class="work-item" href="/projects/blind-ocr">
+            <div class="work-icon bg-blue"><i class="fas fa-file-lines"></i></div>
+            <div class="work-details">
+              <h4 data-i18n="projects.ocr.title">OCR for people with visual impairments</h4>
+              <p data-i18n="projects.ocr.category">Assistive technology</p>
+            </div>
+          </a>
+          <a class="work-item" href="/projects/text-sentiment">
+            <div class="work-icon bg-red"><i class="fas fa-comments"></i></div>
+            <div class="work-details">
+              <h4 data-i18n="projects.emotion.title">Vietnamese sentiment analysis</h4>
+              <p data-i18n="projects.emotion.category">Natural language processing</p>
+            </div>
+          </a>
+          <a class="work-item" href="/projects/bottle-inspection">
+            <div class="work-icon bg-blue"><i class="fas fa-bottle-water"></i></div>
+            <div class="work-details">
+              <h4 data-i18n="projects.bottle.title">BottleCheck – Water bottle inspection</h4>
+              <p data-i18n="projects.bottle.category">Machine vision</p>
+            </div>
+          </a>
+        </div>
+      </section>
+      <article id="project-detail" class="card tab-content"></article>
+
+      <!-- Activity Section -->
+      <section id="activity" class="card tab-content">
+        <div class="card-header">
+          <h2><i class="fas fa-bolt"></i> <span data-i18n="activity.title">Activity</span></h2>
+        </div>
+        <div class="article-list">
+          <article class="article-item">
+            <span class="date">22/06/2026</span>
+            <h3 data-i18n="activity.act1">Top 5% in Kaggle LLM Competition</h3>
+            <p data-i18n="activity.desc1">Developed a hybrid RAG model for complex medical questions.</p>
+
+            <div class="video-gallery">
+              <div class="video-card">
+                <div class="video-wrapper">
+                  <iframe src="https://www.youtube.com/embed/8kJjtUyOSno" title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+                </div>
+                <div class="video-title" data-i18n="activity.vid1">Tự động thiết kế cầu theo yêu cầu</div>
+              </div>
+              <!-- Placeholder for next videos -->
+              <div class="video-card">
+                <div class="video-wrapper">
+                  <iframe src="https://www.youtube.com/embed/yjpndd4-IUw" title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+                </div>
+                <div class="video-title" data-i18n="activity.vid2">Tự động bóc tách khối lượng cầu ra Excel</div>
+              </div>
+              <div class="video-card">
+                <div class="video-wrapper">
+                  <iframe src="https://www.youtube.com/embed/6LOCG9Lnc3c" title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+                </div>
+                <div class="video-title" data-i18n="activity.vid3">Tự tính giá thi công</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Fixed Sections -->
+      <div class="bottom-sections">
+        <!-- Contact -->
+        <section id="contact" class="card">
+          <div class="card-header">
+            <h2><i class="fas fa-address-card"></i> <span data-i18n="contact.title">Contact</span></h2>
+          </div>
+          <p data-i18n="contact.desc">Reach out for collaborations!</p>
+          <a href="mailto:xuannhat2k4@gmail.com" class="btn btn-outline"
+            style="width: auto; padding: 8px 16px; border-radius: 20px;">
+            <i class="fas fa-envelope"></i> Email Me
+          </a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 XuanNhat. <span data-i18n="footer.text">AI Engineer Portfolio.</span></p>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
