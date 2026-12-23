@@ -1008,6 +1008,9 @@ a {
 .skill-category:nth-child(1) .tag:nth-child(11) { animation-delay: 0.6s; }
 .skill-category:nth-child(1) .tag:nth-child(12) { animation-delay: 0.65s; }
 .skill-category:nth-child(1) .tag:nth-child(13) { animation-delay: 0.7s; }
+.skill-category:nth-child(1) .tag:nth-child(14) { animation-delay: 0.75s; }
+.skill-category:nth-child(1) .tag:nth-child(15) { animation-delay: 0.8s; }
+.skill-category:nth-child(1) .tag:nth-child(16) { animation-delay: 0.85s; }
 
 .skill-category:nth-child(2) .tag:nth-child(1) { animation-delay: 0.3s; }
 .skill-category:nth-child(2) .tag:nth-child(2) { animation-delay: 0.35s; }
