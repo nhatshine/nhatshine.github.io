@@ -634,6 +634,8 @@ a {
   line-height: 1.2;
 }
 
+.typing-text { overflow-wrap: anywhere; }
+
 .hero-subtitle {
   font-size: 1.25rem;
   line-height: 1.8;
@@ -1275,7 +1277,7 @@ a {
 #project-detail h1 { font-size: clamp(1.35rem, 4vw, 1.85rem); line-height: 1.25; outline: none; }
 #project-detail h2 { font-size: 1.12rem; margin-bottom: 8px; }
 #project-detail section, #project-detail .btn, #project-detail img { margin-top: 22px; }
-#project-detail img { width: 100%; display: block; border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+#project-detail img, #project-detail video { width: 100%; display: block; border: 1px solid var(--border-color); border-radius: var(--radius-md); }
 #project-detail ul, #project-detail ol { list-style: none; flex-wrap: wrap; gap: 8px; }
 #project-detail li { font-size: .9rem; font-weight: 600; }
 #project-detail ul li { background: var(--surface-color); padding: 5px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
@@ -1397,6 +1399,8 @@ a {
   box-shadow: 0 6px 25px #172e4933;
 }
 .work-cover.sand img { width: 70%; }
+.work-cover.robotics { padding-top: 3%; }
+.work-cover.robotics img { width: 61%; }
 .work-cover i { color: #344561; font-size: 3.5rem; align-self: center; }
 .work-details { padding: 20px 23px 22px; flex: 1; display: flex; flex-direction: column; }
 .work-details h3 {

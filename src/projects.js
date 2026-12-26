@@ -87,6 +87,64 @@ const projects = {
     stack: ['Python', 'YOLOv8n', 'PyTorch', 'OpenCV', 'Tkinter'],
     results: pair('Với 133 ảnh xác thực, CNN V3-B đạt Macro-F1 0,893 ở ngưỡng 0,5 cho cả ba loại lỗi. Trong thử nghiệm mực nước trên 40 ảnh của cùng một chai Dasani, hệ thống phân loại đúng 26 ảnh và trả về “Chưa rõ” ở 14 ảnh còn lại.',
       'On 133 validation images, the V3-B CNN achieved a Macro-F1 of 0.893 with a 0.5 threshold for all three defects. In a separate fill-level test on 40 photos of one Dasani bottle, the system correctly classified 26 and flagged 14 as uncertain.')
+  },
+  'ursim-dual-station': {
+    github: 'https://github.com/nhatshine/URSim-Dual-Station',
+    group: 'robotics', tone: 'ice', icon: 'robot', color: 'blue',
+    shortTitle: 'URSim · Dual Station',
+    video: 'https://youtu.be/tA51STbRsU8',
+    title: pair('URSim – Điều phối hai trạm cấp phôi', 'URSim – Dual-station pick and place'),
+    subtitle: pair('Giám sát hai trạm bằng luồng song song và điều phối robot gắp đặt phôi', 'Parallel monitoring and pick-and-place scheduling for two feeders'),
+    image: '/ursim.webp',
+    alt: pair('Chương trình hai trạm và cánh tay robot trong PolyScope', 'Two-station program and simulated robot arm in PolyScope'),
+    caption: pair('Mô phỏng chu trình gắp đặt trong URSim.', 'Pick-and-place simulation in URSim.'),
+    summary: pair('Tôi lập trình robot trong URSim để gắp tám phôi từ hai trạm A và B. Mỗi trạm cấp bốn phôi. Khi cả hai cùng yêu cầu, robot ưu tiên trạm chưa được phục vụ ở lượt trước.', 'I programmed a simulated robot in URSim to pick eight parts, four from each feeder. When both stations request service, the robot gives priority to the one it skipped on the previous cycle.'),
+    solution: pair('Hai luồng giám sát độc lập gửi yêu cầu cho từng trạm. Chương trình chính điều khiển chuyển động và xác nhận sau mỗi lần đặt phôi. Nếu yêu cầu vẫn còn sau ba giây kể từ lúc xác nhận, robot bật tín hiệu lỗi và dừng chương trình.', 'Two monitoring threads issue independent station requests. The main program controls motion and acknowledges each placement. If a request remains active three seconds after acknowledgement, the program signals a fault and halts.'),
+    flow: [
+      pair('Kiểm tra số phôi đã gắp tại từng trạm và gửi yêu cầu nếu chưa đủ bốn phôi.', 'Check each station’s count and request service while fewer than four parts have been picked.'),
+      pair('Chọn trạm, dùng MoveJ để tiếp cận và MoveL để hạ đầu gắp, sau đó đặt phôi vào vị trí tiếp theo.', 'Select a feeder, approach with MoveJ, lower the gripper with MoveL and place the part in the next slot.'),
+      pair('Đối chiếu bộ đếm của hai trạm trước khi về vị trí gốc và báo hoàn tất.', 'Verify both station counts before returning home and signalling completion.')
+    ],
+    stack: ['URSim', 'PolyScope', 'URScript', 'Digital I/O']
+  },
+  'abb-sorting': {
+    github: 'https://github.com/nhatshine/ABB-Vision-Sorting',
+    group: 'robotics', tone: 'mint', icon: 'robot', color: 'red',
+    shortTitle: 'ABB IRB 1600',
+    video: 'https://youtu.be/PpZblN27hkM',
+    title: pair('ABB IRB 1600 – Phân loại và xếp chồng hộp', 'ABB IRB 1600 – Box sorting and stacking'),
+    subtitle: pair('Nhận diện màu bằng YOLO, phân loại theo chiều cao và xếp chồng hộp', 'YOLO color detection, height-based sorting and box stacking'),
+    image: '/abb.webp',
+    alt: pair('Robot ABB gắp hộp đỏ bên cạnh chồng hộp xanh và băng tải', 'ABB robot handling a red box beside blue boxes and a conveyor'),
+    caption: pair('Trạm phân loại và xếp chồng trong ABB RobotStudio.', 'Sorting and stacking cell in ABB RobotStudio.'),
+    summary: pair('Tôi mô phỏng robot ABB IRB 1600 gắp hộp từ băng tải và xếp thành bốn nhóm theo màu (đỏ, xanh dương) và chiều cao (80 mm, 160 mm). Mỗi nhóm có vị trí đặt và bộ đếm tầng riêng.', 'I simulated an ABB IRB 1600 picking boxes from a conveyor and sorting them into four groups by color (red or blue) and height (80 or 160 mm). Each group has a dedicated stacking position and layer counter.'),
+    solution: pair('Ứng dụng Python dùng YOLO để nhận diện hộp đỏ và xanh dương, kết hợp ByteTrack để theo dõi hộp qua các khung hình. Robot Web Services truyền tín hiệu màu đến bộ điều khiển ảo. Chương trình RAPID kết hợp màu với tín hiệu cảm biến chiều cao để chọn vị trí đặt.', 'A Python application uses YOLO to detect red and blue boxes and ByteTrack to track them across frames. Robot Web Services passes color signals to the virtual controller. RAPID combines these signals with the height sensor reading to select a destination.'),
+    flow: [
+      pair('Chốt màu hộp trên băng tải trước khi hộp tới cảm biến, sau đó đọc chiều cao tại vị trí gắp.', 'Confirm the box color upstream, then read the height sensor at the pick position.'),
+      pair('Kiểm tra tín hiệu màu và chiều cao trước khi kích hoạt đầu hút chân không.', 'Validate the color and height signals before activating the vacuum gripper.'),
+      pair('Điều chỉnh tọa độ đặt theo tầng, xác nhận nhả hộp và cập nhật bộ đếm của nhóm tương ứng.', 'Offset the placement height by layer, confirm release and update the matching stack counter.')
+    ],
+    stack: ['RobotStudio', 'RAPID', 'YOLO', 'Python', 'OpenCV', 'ByteTrack', 'Robot Web Services']
+  },
+  'robot-dog': {
+    github: 'https://github.com/nhatshine/Robot-Dog-12DOF',
+    group: 'robotics', tone: 'lilac', icon: 'dog', color: 'blue',
+    shortTitle: 'Robot Dog · 12 DOF',
+    title: pair('Robot chó 12 bậc tự do', '12-DOF Robot Dog'),
+    subtitle: pair('Mô phỏng dáng đi và điều khiển 12 khớp bằng ESP32-S3', 'Gait simulation and 12-joint control with an ESP32-S3'),
+    image: '/robot-dog.png',
+    alt: pair('Nguyên mẫu robot chó bốn chân với các khớp servo', 'Four-legged robot dog prototype with servo joints'),
+    clip: '/robot-dog.mp4',
+    summary: pair('Nhóm 07 phát triển robot bốn chân với ba khớp trên mỗi chân. Người điều khiển dùng joystick trên trình duyệt để gửi lệnh di chuyển. ESP32-S3 tính góc cho từng khớp để phối hợp chuyển động của cả bốn chân.', 'Team 07 developed a quadruped with three joints per leg. A browser-based joystick sends motion commands to an ESP32-S3, which computes joint angles to coordinate all four legs.'),
+    solution: pair('Nhóm dùng động học nghịch để chuyển vị trí bàn chân thành góc khớp, sau đó dùng động học thuận để kiểm tra lại vị trí trong mô phỏng. Khi chạy nước kiệu, hai chân chéo nhau nhấc lên cùng lúc trong khi cặp còn lại chống đỡ thân robot.', 'The team used inverse kinematics to convert foot positions into joint angles and forward kinematics to verify those positions in simulation. During a trot, diagonal legs swing together while the opposite pair supports the body.'),
+    flow: [
+      pair('Nhận lệnh từ joystick qua WebSocket và tính quỹ đạo cho từng bàn chân.', 'Receive joystick commands over WebSocket and generate a trajectory for each foot.'),
+      pair('Giải động học nghịch cho bốn chân và kiểm tra giới hạn góc, tốc độ khớp trước khi cập nhật servo.', 'Solve inverse kinematics for all four legs and check joint angles and speeds before updating the servos.'),
+      pair('Đặt lệnh vận tốc về 0 nếu không nhận được gói điều khiển mới trong 250 ms.', 'Reset the velocity command to zero if no new motion packet arrives for 250 ms.')
+    ],
+    assessmentTitle: pair('Kết quả mô phỏng động học', 'Kinematic simulation results'),
+    assessment: pair('Mô hình Python chạy ba kịch bản trong 8 giây mỗi kịch bản, gồm đi bộ thẳng, chạy nước kiệu thẳng và chạy nước kiệu theo cung tròn. Khi rẽ, sai lệch vị trí thân lớn nhất so với quỹ đạo đặt là 0,11 mm. Đây là kết quả mô phỏng lý tưởng, chưa xét lực tiếp xúc hay trượt chân.', 'The Python model ran three 8-second scenarios covering a straight walk, a straight trot and a curved trot. Peak body position error on the curved path was 0.11 mm in the ideal kinematic model, which excludes contact forces and foot slip.'),
+    stack: ['ESP32-S3', 'C++', 'Python', 'Simulink', 'WebSocket', 'Arduino']
   }
 }
 
@@ -111,7 +169,7 @@ export function initProjects() {
     list.innerHTML = visible.map(slug => {
       const project = projects[slug]
       return `<a class="work-item" href="/projects/${slug}">
-        <div class="work-cover ${project.tone || ''}">
+        <div class="work-cover ${project.tone || ''} ${project.group}">
           ${project.image ? `<img src="${project.image}" alt="" loading="lazy">` : '<i class="fas fa-robot" aria-hidden="true"></i>'}
         </div>
         <div class="work-details">
@@ -167,7 +225,10 @@ export function renderProject(slug, lang) {
       <ul>${project.stack.map(tool => `<li>${tool}</li>`).join('')}</ul></section>` : ''}
     ${section(label('Kết quả kiểm thử', 'Test results'), project.results)}
     ${section(label('Tiêu chí đánh giá đề xuất', 'Suggested evaluation criteria'), project.evaluation)}
+    ${project.clip ? `<section><h2>${label('Thử nghiệm trên nguyên mẫu', 'Prototype test')}</h2>
+      <video controls playsinline preload="metadata" src="${project.clip}" aria-label="${label('Thử chuyển động chân robot', 'Robot leg motion test')}"></video></section>` : ''}
     ${project.github ? `<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="${project.github}"><i class="fab fa-github"></i> GitHub</a>` : ''}
+    ${project.video ? `<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="${project.video}"><i class="fab fa-youtube" aria-hidden="true"></i> ${label('Xem video trên YouTube', 'Watch on YouTube')}</a>` : ''}
   `
 }
 

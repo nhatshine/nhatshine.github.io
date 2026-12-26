@@ -4,8 +4,8 @@ import './style.css'
 document.addEventListener('DOMContentLoaded', () => {
   // Typing Effect
   const typingTexts = {
-    en: ["XuanNhat", "an AI Engineer"],
-    vi: ["Xuân Nhật", "Kỹ sư AI"]
+    en: ["XuanNhat", "an AI & Robotics Engineer"],
+    vi: ["Xuân Nhật", "kỹ sư AI và Robotics"]
   };
   let texts = typingTexts['en'];
   let count = 0;
