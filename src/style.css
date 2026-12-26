@@ -920,6 +920,19 @@ a {
   color: var(--text-primary);
 }
 
+.skill-category h5 {
+  font-size: .96rem;
+  margin: 18px 0 9px;
+  color: var(--text-secondary);
+}
+.skill-category h5 + .tags .tech {
+  padding: 8px 12px;
+  gap: 8px;
+  font-size: .93rem;
+  flex-wrap: wrap;
+}
+.skill-category .tech small { color: var(--text-secondary); font-weight: 500; }
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -1302,7 +1315,7 @@ a {
 }
 
 /* Project gallery */
-#projects { scroll-margin-top: 150px; }
+#skills, #projects { scroll-margin-top: 150px; }
 @media (max-width: 480px) {
   .floating-nav { padding: 7px; }
   .nav-actions, .nav-links { gap: 1px; }
