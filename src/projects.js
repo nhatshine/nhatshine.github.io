@@ -2,13 +2,13 @@ const pair = (vi, en) => ({ vi, en })
 
 // Add a project here with group "ai" or "robotics". Cards, counts and static pages use this catalog.
 const projects = {
-  'safesite-ai': {
+  'visionguard-ai': {
     group: 'ai', tone: 'sand', icon: 'helmet-safety', color: 'red',
     title: pair('VisionGuard AI', 'VisionGuard AI'),
     subtitle: pair('Phát hiện vi phạm bảo hộ và nguy cơ mất an toàn qua nhiều camera', 'Multi-camera detection of missing protective gear and site hazards'),
-    github: 'https://github.com/nhatshine/VisionCON',
+    github: 'https://github.com/nhatshine/VisionGuard-AI',
     upstream: 'https://github.com/chaulecle16/VisionCON',
-    image: '/safesite-demo.jpg',
+    image: '/visionguard-demo.jpg',
     alt: pair('Bảng giám sát VisionGuard AI với bốn luồng video và danh sách cảnh báo', 'VisionGuard AI dashboard with four video feeds and an alert log'),
     caption: pair('Bốn ô camera phát hai video mẫu ở các thời điểm khác nhau. Cảnh báo trong ảnh do YOLO tạo, chưa qua xác minh VLM.', 'Four camera slots replay two sample videos at different offsets. The alerts shown are YOLO detections without VLM verification.'),
     summary: pair('Tôi chạy thử dự án mã nguồn công khai VisionCON trên CPU để kiểm tra cách hệ thống theo dõi trang bị bảo hộ của công nhân và ghi nhận cảnh báo từ nhiều luồng video.', 'I ran the public VisionCON project on CPU to test how it tracks protective equipment and logs alerts across multiple video streams.'),
