@@ -4,16 +4,15 @@ const pair = (vi, en) => ({ vi, en })
 const projects = {
   'safesite-ai': {
     group: 'ai', tone: 'sand', icon: 'helmet-safety', color: 'red',
-    title: pair('SafeSite AI – Giám sát an toàn công trường', 'SafeSite AI – Construction Site Safety Monitoring'),
-    shortTitle: 'SafeSite AI',
+    title: pair('VisionGuard AI', 'VisionGuard AI'),
     subtitle: pair('Phát hiện vi phạm bảo hộ và nguy cơ mất an toàn qua nhiều camera', 'Multi-camera detection of missing protective gear and site hazards'),
     github: 'https://github.com/nhatshine/VisionCON',
     upstream: 'https://github.com/chaulecle16/VisionCON',
     image: '/safesite-demo.jpg',
-    alt: pair('Bảng giám sát SafeSite AI với bốn luồng video và danh sách cảnh báo', 'SafeSite AI dashboard with four video feeds and an alert log'),
+    alt: pair('Bảng giám sát VisionGuard AI với bốn luồng video và danh sách cảnh báo', 'VisionGuard AI dashboard with four video feeds and an alert log'),
     caption: pair('Bốn ô camera phát hai video mẫu ở các thời điểm khác nhau. Cảnh báo trong ảnh do YOLO tạo, chưa qua xác minh VLM.', 'Four camera slots replay two sample videos at different offsets. The alerts shown are YOLO detections without VLM verification.'),
     summary: pair('Tôi chạy thử dự án mã nguồn công khai VisionCON trên CPU để kiểm tra cách hệ thống theo dõi trang bị bảo hộ của công nhân và ghi nhận cảnh báo từ nhiều luồng video.', 'I ran the public VisionCON project on CPU to test how it tracks protective equipment and logs alerts across multiple video streams.'),
-    solution: pair('SafeSite AI kết hợp các mô hình YOLO với bộ theo dõi riêng cho từng camera. Hệ thống đối chiếu các phát hiện qua nhiều khung hình trước khi ghi nhận vi phạm. Có thể cấu hình thêm mô hình thị giác–ngôn ngữ (VLM) để kiểm tra lại cảnh báo.', 'SafeSite AI combines YOLO models with a separate tracker for each camera. It checks detections across frames before recording violations. An optional vision-language model (VLM) can review alerts.'),
+    solution: pair('VisionGuard AI kết hợp các mô hình YOLO với bộ theo dõi riêng cho từng camera. Hệ thống đối chiếu các phát hiện qua nhiều khung hình trước khi ghi nhận vi phạm. Có thể cấu hình thêm mô hình thị giác–ngôn ngữ (VLM) để kiểm tra lại cảnh báo.', 'VisionGuard AI combines YOLO models with a separate tracker for each camera. It checks detections across frames before recording violations. An optional vision-language model (VLM) can review alerts.'),
     flow: [
       pair('Đọc video và xác định vùng giám sát của từng camera.', 'Read each video stream and apply its monitoring zones.'),
       pair('Phát hiện người, mũ và áo bảo hộ, đồng thời kiểm tra dấu hiệu té ngã, lửa và khói.', 'Detect people, helmets and safety vests while checking for falls, fire and smoke.'),
