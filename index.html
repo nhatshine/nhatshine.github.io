@@ -203,39 +203,20 @@
       </section>
 
       <!-- Projects Section -->
-      <section id="projects" class="card tab-content">
-        <div class="card-header">
-          <h2><i class="fas fa-rocket"></i> <span data-i18n="projects.title">Personal Projects</span></h2>
+      <section id="projects" class="tab-content" aria-labelledby="project-title">
+        <div class="project-heading">
+          <h2 id="project-title" data-i18n="projects.title">Personal Projects</h2>
+          <div class="project-filters" role="group" aria-labelledby="project-title">
+            <button type="button" data-filter="all" aria-pressed="true"><span data-i18n="projects.all">All</span> <small></small></button>
+            <button type="button" data-filter="ai" aria-pressed="false">AI <small></small></button>
+            <button type="button" data-filter="robotics" aria-pressed="false">Robotics <small></small></button>
+          </div>
         </div>
-        <div class="work-list">
-          <a class="work-item" href="/projects/ai-egate">
-            <div class="work-icon bg-red"><i class="fas fa-door-open"></i></div>
-            <div class="work-details">
-              <h4>AI-Egate</h4>
-              <p data-i18n="projects.egate.category">Biometric passenger verification</p>
-            </div>
-          </a>
-          <a class="work-item" href="/projects/blind-ocr">
-            <div class="work-icon bg-blue"><i class="fas fa-file-lines"></i></div>
-            <div class="work-details">
-              <h4 data-i18n="projects.ocr.title">OCR for people with visual impairments</h4>
-              <p data-i18n="projects.ocr.category">Assistive technology</p>
-            </div>
-          </a>
-          <a class="work-item" href="/projects/text-sentiment">
-            <div class="work-icon bg-red"><i class="fas fa-comments"></i></div>
-            <div class="work-details">
-              <h4 data-i18n="projects.emotion.title">Vietnamese sentiment analysis</h4>
-              <p data-i18n="projects.emotion.category">Natural language processing</p>
-            </div>
-          </a>
-          <a class="work-item" href="/projects/bottle-inspection">
-            <div class="work-icon bg-blue"><i class="fas fa-bottle-water"></i></div>
-            <div class="work-details">
-              <h4 data-i18n="projects.bottle.title">BottleCheck – Water bottle inspection</h4>
-              <p data-i18n="projects.bottle.category">Machine vision</p>
-            </div>
-          </a>
+        <div class="work-list" aria-live="polite"></div>
+        <div class="project-empty" hidden>
+          <i class="fas fa-robot" aria-hidden="true"></i>
+          <p role="status" data-i18n="projects.empty">No Robotics projects published yet.</p>
+          <button type="button" data-i18n="projects.reset">View all projects</button>
         </div>
       </section>
       <article id="project-detail" class="card tab-content"></article>

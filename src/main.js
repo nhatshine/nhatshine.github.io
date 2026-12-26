@@ -1,4 +1,4 @@
-import { currentProject, renderProject } from './projects.js'
+import { currentProject, renderProject, initProjects } from './projects.js'
 import './style.css'
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- 2. Spotlight Hover Effect (thay cho 3D Tilt) ---
-  const spotlightElements = document.querySelectorAll('.skill-category, .work-item, .article-item');
+  const spotlightElements = document.querySelectorAll('.skill-category, .article-item');
   spotlightElements.forEach(el => {
     el.addEventListener('mousemove', (e) => {
       const rect = el.getBoundingClientRect();
@@ -315,13 +315,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "subscribe.desc": "Get notified when I publish something new about AI, and unsubscribe at any time.",
       "subscribe.btn": "Join",
       "projects.title": "Personal Projects",
-      "projects.egate.category": "Biometric passenger verification",
-      "projects.ocr.title": "OCR for people with visual impairments",
-      "projects.ocr.category": "Assistive technology",
-      "projects.emotion.title": "Vietnamese sentiment analysis",
-      "projects.emotion.category": "Natural language processing",
-      "projects.bottle.title": "BottleCheck – Water bottle inspection",
-      "projects.bottle.category": "Machine vision",
+      "projects.all": "All",
+      "projects.empty": "No projects in this category yet.",
+      "projects.reset": "View all projects",
       "projects.present": "2024 — Present",
       "about.title": "About Me",
       "about.desc": "I am an Artificial Intelligence Engineering student with a strong passion for AI and software development. Through academic and personal projects, I have gained hands-on experience in building intelligent applications, working with Machine Learning models, and solving real-world problems. I am always eager to learn, enhance my technical skills, and contribute to innovative projects. My goal is to build a successful career in AI Engineering and create technology products that deliver practical value.",
@@ -381,13 +377,9 @@ document.addEventListener('DOMContentLoaded', () => {
       "subscribe.desc": "Nhận thông báo khi tôi xuất bản bài viết mới về AI, bạn có thể hủy đăng ký bất cứ lúc nào.",
       "subscribe.btn": "Tham gia",
       "projects.title": "Dự án cá nhân",
-      "projects.egate.category": "Xác thực hành khách bằng sinh trắc học",
-      "projects.ocr.title": "OCR văn bản hỗ trợ người khiếm thị",
-      "projects.ocr.category": "Công nghệ hỗ trợ tiếp cận",
-      "projects.emotion.title": "Phân loại cảm xúc văn bản tiếng Việt",
-      "projects.emotion.category": "Xử lý ngôn ngữ tự nhiên",
-      "projects.bottle.title": "BottleCheck – Phát hiện và phân loại lỗi chai nước",
-      "projects.bottle.category": "Thị giác máy",
+      "projects.all": "Tất cả",
+      "projects.empty": "Chưa có dự án nào trong mục này.",
+      "projects.reset": "Xem tất cả dự án",
       "projects.present": "2024 — Hiện tại",
       "about.title": "Về tôi",
       "about.desc": "Tôi là sinh viên ngành Kỹ thuật Trí tuệ Nhân tạo với niềm yêu thích dành cho AI và phát triển phần mềm. Thông qua các dự án học tập và cá nhân, tôi đã tích lũy kinh nghiệm thực hành trong việc xây dựng ứng dụng thông minh, làm việc với các mô hình Machine Learning và giải quyết các bài toán thực tế. Tôi luôn sẵn sàng học hỏi, nâng cao kỹ năng chuyên môn và tham gia vào những dự án đổi mới. Mục tiêu của tôi là phát triển sự nghiệp trong lĩnh vực AI Engineering và tạo ra các sản phẩm công nghệ mang lại giá trị thực tiễn.",
@@ -424,6 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function setLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
+    updateProjects(lang)
     localStorage.setItem('lang', lang);
     langBtn.textContent = lang === 'en' ? 'VI' : 'EN';
 
@@ -438,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Initial load
+  const updateProjects = initProjects()
   setLanguage(currentLang);
   showRoute();
 

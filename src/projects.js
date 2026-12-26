@@ -1,8 +1,11 @@
 const pair = (vi, en) => ({ vi, en })
 
-// Add each repository URL to github when it is ready to share.
+// Add a project here with group "ai" or "robotics". Cards, counts and static pages use this catalog.
 const projects = {
   'ai-egate': {
+    group: 'ai', tone: 'ice', icon: 'door-open', color: 'red',
+    title: pair('AI-Egate', 'AI-Egate'),
+    subtitle: pair('Xác thực hành khách tại sân bay bằng sinh trắc học', 'Biometric passenger verification at airport gates'),
     github: 'https://github.com/nhatshine/AI-Egate',
     summary: pair('Với AI-Egate, tôi cùng nhóm xây dựng mô hình cổng thông quan tự động tại sân bay. Hệ thống kết hợp dữ liệu vé và giấy tờ với hai bước xác thực sinh trắc học để kiểm tra người đứng trước camera có đúng là chủ vé hay không.',
       'I worked with my team to build AI-Egate, a simulated airport border gate. It combines ticket and ID checks with two biometric checks to verify that the person at the kiosk is the ticket holder.'),
@@ -22,6 +25,10 @@ const projects = {
       'The evaluation compares same-person and different-person image pairs to select a matching threshold. It tracks two errors — accepting an impostor (FAR) and rejecting the legitimate ticket holder (FRR).')
   },
   'blind-ocr': {
+    shortTitle: 'Blind-OCR',
+    group: 'ai', tone: 'sand', icon: 'file-lines', color: 'blue',
+    title: pair('OCR văn bản hỗ trợ người khiếm thị', 'OCR for people with visual impairments'),
+    subtitle: pair('Đọc tài liệu tiếng Việt thành tiếng cho người khiếm thị', 'Vietnamese document reader for people with visual impairments'),
     github: 'https://github.com/nhatshine/Blind-OCR-System',
     summary: pair('Tôi phát triển Blind-OCR để người khiếm thị có thể nghe nội dung tài liệu in bằng tiếng Việt. Ứng dụng hướng dẫn người dùng căn chỉnh trang giấy bằng giọng nói và tự chụp khi hình ảnh đủ rõ.',
       'I developed Blind-OCR to help people with visual impairments listen to printed Vietnamese documents. Spoken instructions guide the user as they position the page, and the app captures it automatically when the image is clear.'),
@@ -38,6 +45,9 @@ const projects = {
       'On 12 synthetic images of six Vietnamese passages, character error rate was 1.83% and word error rate was 7.06%. Warm CPU inference averaged 1.10 seconds per image, excluding Gemini and speech synthesis. Each passage had one clean and one rotated, blurred version.')
   },
   'text-sentiment': {
+    group: 'ai', tone: 'mint', icon: 'comments', color: 'red',
+    title: pair('Phân loại cảm xúc văn bản tiếng Việt', 'Vietnamese sentiment analysis'),
+    subtitle: pair('Phân loại cảm xúc từng câu và tổng hợp cả đoạn văn', 'Sentence and paragraph sentiment classification'),
     github: 'https://github.com/nhatshine/vietnamese-sentiment-system',
     summary: pair('Tôi xây dựng ứng dụng phân tích cảm xúc tiếng Việt từ nhiều nguồn dữ liệu. Khi người dùng nhập một đoạn văn, ứng dụng phân loại từng câu thành tích cực, trung tính hoặc tiêu cực rồi tổng hợp kết quả cho cả đoạn.',
       'I built a Vietnamese sentiment analysis application using data from multiple sources. It classifies each sentence as positive, neutral or negative, then summarizes sentiment across the passage.'),
@@ -56,6 +66,10 @@ const projects = {
       'On 8,238 test samples, the ensemble achieved 82.45% accuracy and a Macro-F1 of 0.8253, outperforming both the standalone SVM (0.8186) and Transformer (0.8049) on Macro-F1.')
   },
   'bottle-inspection': {
+    shortTitle: 'BottleCheck',
+    group: 'ai', tone: 'lilac', icon: 'bottle-water', color: 'blue',
+    title: pair('BottleCheck – Phát hiện và phân loại lỗi chai nước', 'BottleCheck – Water bottle inspection'),
+    subtitle: pair('Phát hiện lỗi bao bì và kiểm tra mực nước trong chai', 'Packaging defect detection and fill-level inspection'),
     github: 'https://github.com/nhatshine/BottleCheck',
     summary: pair('Tôi xây dựng BottleCheck để kiểm tra nhiều chai nước trong cùng một khung hình từ webcam, video hoặc ảnh. Người dùng có thể kiểm tra bao bì, mực nước hoặc cả hai và xem kết quả riêng cho từng chai.',
       'I built BottleCheck to inspect multiple water bottles in a single webcam frame, video or photo. Users can check packaging, fill level or both and see a separate result for each bottle.'),
@@ -76,19 +90,66 @@ const projects = {
   }
 }
 
+export const projectSlugs = Object.keys(projects)
+
+export function initProjects() {
+  const list = document.querySelector('#projects .work-list')
+  const empty = document.querySelector('#projects .project-empty')
+  const filters = document.querySelectorAll('#projects [data-filter]')
+  let selected = 'all'
+  let language
+
+  function matches(slug, filter) {
+    return filter === 'all' || projects[slug].group === filter
+  }
+
+  function render(lang) {
+    language = lang
+    const visible = projectSlugs.filter(slug => matches(slug, selected))
+    filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === selected))
+    empty.hidden = visible.length > 0
+    list.innerHTML = visible.map(slug => {
+      const project = projects[slug]
+      return `<a class="work-item" href="/projects/${slug}">
+        <div class="work-cover ${project.tone || ''}">
+          ${project.image ? `<img src="${project.image}" alt="" loading="lazy">` : '<i class="fas fa-robot" aria-hidden="true"></i>'}
+        </div>
+        <div class="work-details">
+          <h3>${project.shortTitle || project.title[lang]}<span aria-hidden="true">↗</span></h3>
+          <p>${project.subtitle[lang]}</p>
+          <ul>${project.stack.slice(0, 3).map(tech => `<li>${tech}</li>`).join('')}</ul>
+        </div>
+      </a>`
+    }).join('')
+  }
+
+  for (const button of filters) {
+    const filter = button.dataset.filter
+    button.querySelector('small').textContent = projectSlugs.filter(slug => matches(slug, filter)).length
+    button.addEventListener('click', () => {
+      selected = filter
+      render(language)
+    })
+  }
+  empty.querySelector('button').addEventListener('click', () => {
+    filters[0].click()
+    filters[0].focus()
+  })
+  return render
+}
+
 export function renderProject(slug, lang) {
-  const item = document.querySelector(`.work-item[href="/projects/${slug}"]`)
   const project = projects[slug]
   const detail = document.querySelector('#project-detail')
   const label = (vi, en) => lang === 'vi' ? vi : en
-  const title = item.querySelector('h4').textContent
+  const title = project.title[lang]
   const section = (heading, body) => body ? `<section><h2>${heading}</h2><p>${body[lang]}</p></section>` : ''
   document.title = title + ' · XuanNhat'
   detail.innerHTML = `
     <a class="project-back" href="/#projects"><i class="fas fa-arrow-left"></i> ${label('Quay lại dự án', 'Back to projects')}</a>
     <header>
-      ${item.querySelector('.work-icon').outerHTML}
-      <div><p>${item.querySelector('p').textContent}</p><h1 tabindex="-1">${title}</h1></div>
+      <div class="work-icon bg-${project.color || 'blue'}"><i class="fas fa-${project.icon || 'robot'}"></i></div>
+      <div><p>${project.subtitle[lang]}</p><h1 tabindex="-1">${title}</h1></div>
     </header>
     <p>${project.summary[lang]}</p>
     ${project.image ? `<img src="${project.image}" alt="${project.alt[lang]}">` : ''}
@@ -111,6 +172,6 @@ export function renderProject(slug, lang) {
 }
 
 export function currentProject() {
-  const slug = location.pathname.match(/^\/projects\/([a-z-]+)\/?$/)?.[1]
+  const slug = location.pathname.match(/^\/projects\/([a-z0-9-]+)\/?$/)?.[1]
   return Object.hasOwn(projects, slug) ? slug : null
 }
